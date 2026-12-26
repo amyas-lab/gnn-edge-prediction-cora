@@ -164,9 +164,38 @@ so score(u, v) = score(v, u).
 ![Training loss, validation ROC-AUC, test ROC curve and precision-recall curve](assets/results.png)
 
 The gap here is only about 0.005. With about 1,000 test pairs, a single split can be lucky, so the conclusions rely on
-the five-split table at the top.
+the five-split tables below.
 
 ### Five splits
+
+One split means one full run with its own seed (0 to 4). The seed changes how the edges are divided into train,
+validation and test, which negative pairs are drawn, and the initial weights. Within a seed, all models use the same
+split.
+
+**Test ROC-AUC for each split:**
+
+| Seed | DNN | DNN (wide) | GNN | GNN − DNN |
+|---|---|---|---|---|
+| 0 | 0.9371 | 0.9393 | **0.9547** | +0.0176 |
+| 1 | 0.9450 | 0.9442 | **0.9574** | +0.0124 |
+| 2 | 0.9420 | 0.9445 | **0.9619** | +0.0199 |
+| 3 | 0.9437 | 0.9483 | **0.9590** | +0.0153 |
+| 4 | 0.9399 | 0.9468 | **0.9485** | +0.0086 |
+| **Mean** | 0.9415 | 0.9446 | **0.9563** | +0.0148 |
+| **Standard deviation** | 0.0031 | 0.0034 | 0.0051 | |
+
+**All metrics, mean ± standard deviation over the five splits:**
+
+| Metric | DNN | DNN (wide) | GNN |
+|---|---|---|---|
+| ROC-AUC | 0.9415 ± 0.0031 | 0.9446 ± 0.0034 | **0.9563 ± 0.0051** |
+| Average precision | 0.9371 ± 0.0065 | 0.9402 ± 0.0070 | **0.9546 ± 0.0073** |
+| Accuracy | 0.8679 ± 0.0091 | 0.8713 ± 0.0067 | **0.8841 ± 0.0094** |
+| Precision | 0.8492 ± 0.0335 | **0.8737 ± 0.0111** | 0.8648 ± 0.0259 |
+| Recall | 0.8975 ± 0.0301 | 0.8687 ± 0.0282 | **0.9120 ± 0.0195** |
+| F1 | 0.8718 ± 0.0059 | 0.8708 ± 0.0096 | **0.8873 ± 0.0070** |
+
+**What the tables show:**
 
 - The GNN has the highest ROC-AUC in **all 5 splits**.
 - The remaining error (1 − AUC) falls from 0.0585 to 0.0437, about **25% less** than the DNN.
